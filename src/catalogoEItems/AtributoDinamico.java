@@ -1,8 +1,8 @@
 package catalogoEItems;
 
 public class AtributoDinamico {
-	String nombre;
-	String valor;
+	private String nombre;
+	private String valor;
 
 	public String getValor() {
 		return this.valor;
