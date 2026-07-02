@@ -7,11 +7,13 @@ public class Borrador extends EstadoDePedido{
 		super(pedido);
 		setTipo(TipoDeEstado.BORRADOR);
 	}
+	@Override
 	public void agregarItem(Item item ) {
 		item.validarQueHayStockDelItem();
 		pedido.getCarrito().add(item);
 		item.decrementarStock();
 	}
+	@Override
 	public void quitarItem(Item item) {
 		pedido.validarQueElItemEstaEnElCarrito(item);
 		item.incrementarStock();
@@ -20,6 +22,7 @@ public class Borrador extends EstadoDePedido{
 	}
 	
 	// si el cliente eligio retiro en sucursal, la revision de si hay stock se hace cuando se confirma 
+	@Override
 	public void confirmar() {
 			pedido.setEnvio(pedido.getUsuario().getDirección(), 
 					        pedido.getUsuario().getSucursalPreferida(),
@@ -27,6 +30,7 @@ public class Borrador extends EstadoDePedido{
 			pedido.decrementarStock();
 			pedido.setEstadoDePedido(new Confirmado(pedido));
 	}
+	@Override
 	public void cancelar() {
 		pedido.setEstadoDePedido(new Cancelado(pedido));
 	}

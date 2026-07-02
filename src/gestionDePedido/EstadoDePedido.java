@@ -1,6 +1,7 @@
 package gestionDePedido;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
+import catalogoEItems.Item;
 
 public abstract class EstadoDePedido {
 	
@@ -10,6 +11,12 @@ public abstract class EstadoDePedido {
 	public EstadoDePedido(Pedido pedido) {
 		super();
 		this.pedido=pedido;
+	}
+	public void agregarItem(Item item) {
+        throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
+    }
+	public void quitarItem(Item item) {
+		throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
 	}
 	public void confirmar() {
 		throw new ErrorAlCambiarEstadoDePedido("No se puede confirmar el pedido desde este estado");

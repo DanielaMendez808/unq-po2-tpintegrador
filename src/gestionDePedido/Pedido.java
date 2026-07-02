@@ -45,7 +45,6 @@ public class Pedido {
 	public EstadoDePedido getEstadoDePedido() {
 		return estadoActual;
 	}
-	
 	public void reponerStock() {
 		carrito.stream().forEach(item->item.incrementarStock());
 		carrito.clear();
@@ -151,6 +150,10 @@ public class Pedido {
 
 	public void setDireccionDeEntrega(Direccion direccionDeEntrega) {
 		this.direccionDeEntrega = direccionDeEntrega;
+	}
+
+	public EstadoDePedido getEstadoActual() {
+		return estadoActual;
 	}
 
 }
