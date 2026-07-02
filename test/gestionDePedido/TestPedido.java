@@ -14,7 +14,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
-import Exceptions.ErrorDeStockInsuficiente;
 import catalogoEItems.AppEcommerce;
 import catalogoEItems.Item;
 import catalogoEItems.Paquete;
@@ -35,7 +34,6 @@ class TestPedido {
 	EstadoDePedido confirmado;
 	Usuario DaniConEnvioExpress;
 	private Paquete kitCable;
-	private Paquete kitCableYCargador;
 	private Producto cargador;
 	private Producto cable;
 	private Sucursal Ezpeleta;
@@ -60,18 +58,13 @@ class TestPedido {
         
         
 	
-	Quilmes= new Sucursal("Sucursal Quilmes");
-	Ezpeleta = new Sucursal("Sucursal Ezpeleta");
-	cargador = new Producto("Cargador tipo C", "Motorola", "Electronica", "Carga rapida", 10.00, 100.00, 0.0,
+        Quilmes= new Sucursal("Sucursal Quilmes");
+        Ezpeleta = new Sucursal("Sucursal Ezpeleta");
+        cargador = new Producto("Cargador tipo C", "Motorola", "Electronica", "Carga rapida", 10.00, 100.00, 0.0,
 			Ezpeleta);
-	cable = new Producto("Cable USB-C", "Motorola", "Electronica", "1 metro", 10.00, 200.00, 0.0, Ezpeleta);
-	kitCable = new Paquete("Kit Cable", "Cable solo", new ArrayList<>(List.of(cable)),0.10 , "Electronica",
+        cable = new Producto("Cable USB-C", "Motorola", "Electronica", "1 metro", 10.00, 200.00, 0.0, Ezpeleta);
+        kitCable = new Paquete("Kit Cable", "Cable solo", new ArrayList<>(List.of(cable)),0.10 , "Electronica",
 			Ezpeleta);
-	kitCableYCargador = new Paquete("Combo Completo", "Cargador y Cable",
-			new ArrayList<>(List.of(kitCable, cargador)), 0.0, "Electronica", Ezpeleta);
-	
-	
-        
         
         direccionDeCasa= new Direccion("Sucre","Ezpeleta","1882");
         

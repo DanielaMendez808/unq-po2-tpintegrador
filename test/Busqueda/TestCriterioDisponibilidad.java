@@ -1,6 +1,5 @@
 package Busqueda;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -8,7 +7,6 @@ import static org.mockito.Mockito.when;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import Busqueda.CriterioDisponibilidad;
 import catalogoEItems.Item;
 public class TestCriterioDisponibilidad {
 

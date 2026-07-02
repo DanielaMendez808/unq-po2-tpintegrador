@@ -7,13 +7,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Exceptions.ErrorDeEdicionDePaquete;
 import Exceptions.ErrorDeStockInsuficiente;
-import Exceptions.ErrorDeStringVacio;
 import gestionDePedido.Sucursal;
 
 class TestPaquete {
@@ -119,7 +117,7 @@ class TestPaquete {
 		kitCableYCargador.agregarItemAPaquete(cable);
 		assertEquals(480.00,kitCableYCargador.precioBaseCalculado());
 	}
-	@Test
+	@Test 
 	void TestEliminarUnItemDePaqueteDosVeces() {
 		assertEquals(200.00, kitCable.getPrecioInicial());
 	    assertEquals(10.00, kitCable.getPeso());
