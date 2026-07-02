@@ -43,9 +43,6 @@ public class Pedido {
 		this.notificar(anterior, nuevoEstado);
 	}
 	
-	public EstadoDePedido getEstadoDePedido() {
-		return estadoActual;
-	}
 	public void reponerStock() {
 		carrito.stream().forEach(item->item.incrementarStock());
 		carrito.clear();

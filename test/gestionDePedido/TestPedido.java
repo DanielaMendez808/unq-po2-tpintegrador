@@ -103,7 +103,7 @@ class TestPedido {
 	@Test
 	void testFallaSiPasaDeCanceladoAEnviado() {
 		    assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
-		       pedido.getEstadoDePedido().enviar();
+		       pedido.getEstadoActual().enviar();
 		    });
 		
 	}
@@ -117,7 +117,7 @@ class TestPedido {
 		kitCable.setSucursal(Ezpeleta);
 		
 		
-		pedido.getEstadoDePedido().agregarItem(kitCable);
+		pedido.getEstadoActual().agregarItem(kitCable);
 		
 		assertEquals(55,cable.getStock());
 		assertEquals(40,cable.getStockEnSucursal());
@@ -127,10 +127,10 @@ class TestPedido {
 		assertEquals(55,kitCable.getStock());
 		
 		
-		pedido.getEstadoDePedido().confirmar();
+		pedido.getEstadoActual().confirmar();
 		assertEquals(54,cable.getStock());
 		
-		pedido.getEstadoDePedido().cancelar();
+		pedido.getEstadoActual().cancelar();
 		assertEquals(55,kitCable.getStock());
 		assertEquals(55,cable.getStock());
 		
@@ -141,7 +141,7 @@ class TestPedido {
 		stockDePrueba.put(Quilmes, 15);
 		stockDePrueba.put(Ezpeleta, 40);
 		cable.setDepósito(stockDePrueba);
-		pedido.getEstadoDePedido().agregarItem(kitCable);
+		pedido.getEstadoActual().agregarItem(kitCable);
 		pedido.decrementarStock();
 		assertEquals(54,kitCable.getStock());
 	}
@@ -151,7 +151,7 @@ class TestPedido {
 		stockDePrueba.put(Quilmes, 15);
 		stockDePrueba.put(Ezpeleta, 40);
 		cable.setDepósito(stockDePrueba);
-		pedido.getEstadoDePedido().agregarItem(kitCable);
+		pedido.getEstadoActual().agregarItem(kitCable);
 		pedido.incrementarStock();
 		assertEquals(56,kitCable.getStock());
 	}
