@@ -157,7 +157,7 @@ class TestProducto {
 	}
 	@Test
 	void testProductoGetAtributosDinamicos() {
-		
+		assertTrue(cargador.getAtributosDinamicos().isEmpty());
 	}
 	
 	
