@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import Exceptions.ErrorDeEdicionDePaquete;
 import Exceptions.ErrorDeStockInsuficiente;
+import Exceptions.ErrorDeStringVacio;
 import gestionDePedido.Sucursal;
 
 class TestPaquete {
@@ -21,10 +22,12 @@ class TestPaquete {
 	private Producto cable;
 	private Sucursal Ezpeleta;
 	private Sucursal Quilmes;
+	private Paquete paqueteSinNombre;
 	
 
 	@BeforeEach
 	public void setUp() {
+		
 		Quilmes= new Sucursal("Sucursal Quilmes");
 		Ezpeleta = new Sucursal("Sucursal Ezpeleta");
 		cargador = new Producto("Cargador tipo C", "Motorola", "Electronica", "Carga rapida", 10.00, 100.00, 0.0,
@@ -34,9 +37,27 @@ class TestPaquete {
 				Ezpeleta);
 		kitCableYCargador = new Paquete("Combo Completo", "Cargador y Cable",
 				new ArrayList<>(List.of(kitCable, cargador)), 0.0, "Electronica", Ezpeleta);
+		paqueteSinNombre = new Paquete("", "Cable solo", new ArrayList<>(List.of(cable)),0.10 , "Electronica",
+				Ezpeleta);
 	}
 
 	@Test
+	void crearPaqueteConNombreVacio(){
+		cable.incrementarStock();
+	    assertThrows(ErrorDeStringVacio.class, () -> {
+	        paqueteSinNombre.validarQueNoHayStringsVacios();
+	    });
+	}
+	@Test
+	void testSetNombre() {
+		kitCable.setNombre("kitCableSuperCool");
+		assertEquals("kitCableSuperCool",kitCable.getNombre());
+	}
+	@Test
+	void testGetDescripcion() {
+		assertEquals("Cable solo",kitCable.getDescripcion());
+	}
+	@Test 
 	void testCrearPaqueteValido() {
 		assertDoesNotThrow(() -> {
 

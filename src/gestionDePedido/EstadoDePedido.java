@@ -8,7 +8,7 @@ public abstract class EstadoDePedido {
 	protected Pedido pedido;
 	protected TipoDeEstado tipo;
 	
-	public EstadoDePedido(Pedido pedido) {
+	protected EstadoDePedido(Pedido pedido) {
 		super();
 		this.pedido=pedido;
 	}
