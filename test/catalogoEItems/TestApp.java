@@ -19,6 +19,7 @@ class TestApp{
         app = AppEcommerce.getInstancia();
         app.getCatalogo().clear();
         app.getHistorialDePedidos().clear();
+        app.getReportes().clear();
     }
 
     @Test
@@ -60,6 +61,13 @@ class TestApp{
 
         assertEquals(1, app.getHistorialDePedidos().size());
         assertTrue(app.getHistorialDePedidos().contains(pedido));
+    }
+    @Test
+    void testListaDeReportesArrancaVaciaYEsModificable() {
+        Reporte reporte = mock(Reporte.class);
+        assertTrue(app.getReportes().isEmpty());
+        app.getReportes().add(reporte);
+        assertEquals(1, app.getReportes().size());
     }
 
     

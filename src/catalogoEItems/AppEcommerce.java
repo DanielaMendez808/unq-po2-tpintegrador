@@ -12,6 +12,8 @@ public class AppEcommerce { //patron singleton
     private static AppEcommerce instanciaUnica;
     private final List<Item> catalogo = new ArrayList<>();
     private final List<Pedido> historialDePedidos= new ArrayList <>();
+    private final List<Reporte> reportes = new ArrayList <>();
+
 
     private AppEcommerce() {}
 
@@ -51,6 +53,10 @@ public class AppEcommerce { //patron singleton
 	
 	public List<Pedido> getHistorialDePedidos() {
 		return historialDePedidos;
+	}
+
+	public List<Reporte> getReportes() {
+		return reportes;
 	}
 
 	
