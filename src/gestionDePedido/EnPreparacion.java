@@ -9,8 +9,8 @@ public class EnPreparacion extends EstadoDePedido {
 		pedido.setEstadoDePedido(new Enviado(pedido));
 	}
 	public void cancelar() {
-		pedido.reembolsarCostoDeProductos(); //primero reembolsar porque sino pierdo la variable de costoTotal
 		pedido.reembolsarCostoDeEnvio();
+		pedido.reembolsarCostoDeProductos(); //primero reembolsar porque sino pierdo la variable de costoTotal
 		pedido.reponerStock(); 
 		pedido.setEstadoDePedido(new Cancelado(pedido));
 	}

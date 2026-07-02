@@ -3,6 +3,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.AppEcommerce;
 import catalogoEItems.Item;
 import notificaciones.PedidoObserver;
@@ -68,7 +69,7 @@ public class Pedido {
 	}
 	public void validarQueElItemEstaEnElCarrito(Item item) {
 		if(!this.getCarrito().contains(item)) {
-			throw new RuntimeException ("No hay"+item.getNombre()+ "en el carrito");
+			throw new ErrorAlCambiarEstadoDePedido("No hay"+item.getNombre()+ "en el carrito");
 		}
 	}
 	

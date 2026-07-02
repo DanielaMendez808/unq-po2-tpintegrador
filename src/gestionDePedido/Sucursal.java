@@ -8,4 +8,9 @@ public class Sucursal {
 		this.nombreSucursal = nombre;
 	}
 
+	public String getNombreSucursal() {
+		return nombreSucursal;
+	}
+	
+
 }

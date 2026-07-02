@@ -30,7 +30,10 @@ class TestPedido {
 	Item item2;
 	Pedido pedido;
 	Pedido pedidoDeDani;
+	Pedido pedidoDeDaniConEnvioExpress;
+	EnvioExpress metodoDeEnvioConCosto;
 	EstadoDePedido confirmado;
+	Usuario DaniConEnvioExpress;
 	private Paquete kitCable;
 	private Paquete kitCableYCargador;
 	private Producto cargador;
@@ -38,6 +41,7 @@ class TestPedido {
 	private Sucursal Ezpeleta;
 	private Sucursal Quilmes;
 	private Direccion direccionDeCasa;
+	
 	
 	
 	
@@ -51,11 +55,32 @@ class TestPedido {
         item1 = mock(Item.class);
         item2 = mock(Item.class);
         
+        
+        metodoDeEnvioConCosto= new EnvioExpress((10f),100);
+        
+        
+	
+	Quilmes= new Sucursal("Sucursal Quilmes");
+	Ezpeleta = new Sucursal("Sucursal Ezpeleta");
+	cargador = new Producto("Cargador tipo C", "Motorola", "Electronica", "Carga rapida", 10.00, 100.00, 0.0,
+			Ezpeleta);
+	cable = new Producto("Cable USB-C", "Motorola", "Electronica", "1 metro", 10.00, 200.00, 0.0, Ezpeleta);
+	kitCable = new Paquete("Kit Cable", "Cable solo", new ArrayList<>(List.of(cable)),0.10 , "Electronica",
+			Ezpeleta);
+	kitCableYCargador = new Paquete("Combo Completo", "Cargador y Cable",
+			new ArrayList<>(List.of(kitCable, cargador)), 0.0, "Electronica", Ezpeleta);
+	
+	
+        
+        
         direccionDeCasa= new Direccion("Sucre","Ezpeleta","1882");
         
-        Dani=new Usuario(43626209,"Daniela Mendez","cbuGenerico","MercadoPago","Visa","danieladelcarmenmendez@gmail.com",direccionDeCasa,Ezpeleta,new EnvioEstandar(),new ArrayList <>());
+        Dani=new Usuario(43626209,"Daniela Mendez","cbuGenerico","MercadoPago","Visa","danieladelcarmenmendez@gmail.com",direccionDeCasa,Ezpeleta,new EnvioEstandar());
+        DaniConEnvioExpress =new Usuario(43626209,"Daniela Mendez","cbuGenerico","MercadoPago","Visa","danieladelcarmenmendez@gmail.com",direccionDeCasa,Ezpeleta,metodoDeEnvioConCosto);
         
         pedidoDeDani= new Pedido(Dani, new Borrador(pedido), new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
+        
+        pedidoDeDaniConEnvioExpress= new Pedido(DaniConEnvioExpress, new Borrador(pedido), new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
         
         
         confirmado= new Confirmado(pedido);
@@ -66,20 +91,7 @@ class TestPedido {
         when(item1.precioBaseCalculado()).thenReturn(150.0);
         when(item2.precioBaseCalculado()).thenReturn(250.0);
         
-        
-        Quilmes= new Sucursal("Sucursal Quilmes");
-		Ezpeleta = new Sucursal("Sucursal Ezpeleta");
-		cargador = new Producto("Cargador tipo C", "Motorola", "Electronica", "Carga rapida", 10.00, 100.00, 0.0,
-				Ezpeleta);
-		cable = new Producto("Cable USB-C", "Motorola", "Electronica", "1 metro", 10.00, 200.00, 0.0, Ezpeleta);
-		kitCable = new Paquete("Kit Cable", "Cable solo", new ArrayList<>(List.of(cable)),0.10 , "Electronica",
-				Ezpeleta);
-		kitCableYCargador = new Paquete("Combo Completo", "Cargador y Cable",
-				new ArrayList<>(List.of(kitCable, cargador)), 0.0, "Electronica", Ezpeleta);
 	}
-        
-        
-	
 
 	@Test
 	void TestCreoUnPedidoYSeAgregaAApp() {
@@ -159,7 +171,7 @@ class TestPedido {
 		pedidoDeDani.getEstadoActual().preparar();
 		pedidoDeDani.getEstadoActual().cancelar();
 		assertEquals(2,pedidoDeDani.getUsuario().getComprobantes().size()); // el de envio y el de costoDePedido
-		assertEquals(180.00,Dani.getComprobantes().getFirst().getMonto());
+		assertEquals(180.00,Dani.getComprobantes().get(1).getMonto());
 	}
 	
 	@Test
@@ -168,5 +180,46 @@ class TestPedido {
 		assertEquals("123",pedidoDeDani.getId());
 		
 	}
+	
+	@Test
+	void testReembolsarCostoDeEnvio(){
+		kitCable.incrementarStock();
+		pedidoDeDaniConEnvioExpress.getEstadoActual().agregarItem(kitCable);
+		pedidoDeDaniConEnvioExpress.getEstadoActual().confirmar();
+		pedidoDeDaniConEnvioExpress.getEstadoActual().preparar();
+		pedidoDeDaniConEnvioExpress.getEstadoActual().cancelar();
+		
+		assertEquals(118,DaniConEnvioExpress.getComprobantes().get(0).getMonto());
+		
+	}
+	@Test
+	void testValidarQueElItemEstaEnElCarrito() {
+		// el pedido comienza vacio y despues le pregunto si tiene cargador
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedido.validarQueElItemEstaEnElCarrito(cargador);
+		    });
+	}
+	@Test
+	void testGetMetodoDeEnvio() {
+		//uso de comparacion con enumerativos
+		assertEquals(metodoDeEnvioConCosto.getTipo(),DaniConEnvioExpress.getEnvioPreferido().getTipo());
+	}
+	@Test
+	void testGetSucursalDePedido() {
+		assertEquals(
+				Ezpeleta.getNombreSucursal(),
+				DaniConEnvioExpress.getSucursalPreferida().getNombreSucursal());
+	}
+	@Test
+	void testGetFechaDePedido() {
+		assertEquals(LocalDate.of(2026, 9, 6),pedidoDeDani.getFecha());
+	}
+	void testSetFechaDelPedido() {
+		pedidoDeDani.setFecha(LocalDate.of(2026, 7, 2));
+		assertEquals(LocalDate.of(2026, 7, 2),pedidoDeDani.getFecha());
+	}
+	
+	
+	
 
 }

@@ -11,7 +11,7 @@ public class EnvioExpress implements MetodoDeEnvio {
 	}
 	
 	public float calcularCosto(Pedido pedido) {
-		return (float) pedido.precioAPagar() * (porcentaje / 100) + cargoBase;
+		return (float) (pedido.precioAPagar() * (porcentaje / 100)) + cargoBase;
 	}
 	
 	public int diasEstimados(Pedido pedido) {
