@@ -11,8 +11,8 @@ public class MotorDeBusqueda {
 	public List<Item> buscar(Criterio criterio){
 		return AppEcommerce.getInstancia().getCatalogo().stream().filter(item ->criterio.cumple(item)).toList();	
 	}
-	public MotorDeBusqueda(List<Item> catalogo) { // cuando cree el motor de busqueda le paso la lista de appEcommerce, ahora no porque lo estoy testeando
-        this.catalogo = catalogo;
+	public MotorDeBusqueda() { // cuando cree el motor de busqueda le paso la lista de appEcommerce, ahora no porque lo estoy testeando
+        this.catalogo = AppEcommerce.getInstancia().getCatalogo();
     }
 	public List<Item> getCatalogo(){
 		return this.catalogo;

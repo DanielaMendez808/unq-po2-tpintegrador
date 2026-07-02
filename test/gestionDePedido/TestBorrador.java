@@ -1,6 +1,7 @@
 package gestionDePedido;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 
 import java.time.LocalDate;
@@ -10,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.Producto;
 import notificaciones.PedidoObserver;
 
@@ -45,6 +47,89 @@ class TestBorrador {
 		assertEquals( TipoDeEstado.CANCELADO,pedidoDeDani.getEstadoActual().getTipo());
 		
 	}
+	@Test
+	void testPasarDeEnPreparacionrAEnviado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().confirmar();
+		pedidoDeDani.getEstadoActual().preparar();
+		pedidoDeDani.getEstadoActual().enviar();
+
+		assertEquals( TipoDeEstado.ENVIADO,pedidoDeDani.getEstadoActual().getTipo());
+		
+	}
+	@Test
+	void testPasarDeEnviadoAEntregar() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().confirmar();
+		pedidoDeDani.getEstadoActual().preparar();
+		pedidoDeDani.getEstadoActual().enviar();
+		pedidoDeDani.getEstadoActual().entregar();
+		assertEquals( TipoDeEstado.ENTREGADO,pedidoDeDani.getEstadoActual().getTipo());
+		
+	}
+	@Test
+	void testPasarDeEnviadoACancelado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().confirmar();
+		pedidoDeDani.getEstadoActual().preparar();
+		pedidoDeDani.getEstadoActual().enviar();
+		pedidoDeDani.getEstadoActual().cancelar();
+		assertEquals( TipoDeEstado.CANCELADO,pedidoDeDani.getEstadoActual().getTipo());
+		
+	}
+	@Test
+	void testFallaAlPasarDeEntregadoACancelado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().confirmar();
+		pedidoDeDani.getEstadoActual().preparar();
+		pedidoDeDani.getEstadoActual().enviar();
+		pedidoDeDani.getEstadoActual().entregar();
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedidoDeDani.getEstadoActual().cancelar();
+		    });
+	}
+	@Test
+	void testFallaAlPasarDeConfirmadoAConfirmado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().confirmar();
+		pedidoDeDani.getEstadoActual().preparar();
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedidoDeDani.getEstadoActual().confirmar();
+		    });
+	}
+	@Test
+	void testFallaAlPasarDeBorradorAEnPreparacion() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedidoDeDani.getEstadoActual().preparar();
+		    });
+	}
+	@Test
+	void testFallaAlPasarDeBorradorAEntrgado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedidoDeDani.getEstadoActual().entregar();
+		    });
+	}
+	@Test
+	void testFallaAlQuererAgregarItemEnPedidoCancelado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().cancelar();
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedidoDeDani.getEstadoActual().agregarItem(cable);
+		    });
+	}
+	@Test
+	void testFallaAlQuererQuitarItemEnPedidoCancelado() {
+		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		pedidoDeDani.getEstadoActual().cancelar();
+		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
+		       pedidoDeDani.getEstadoActual().quitarItem(cable);
+		    });
+	}
+	
+	
+	
 	
 	
 	

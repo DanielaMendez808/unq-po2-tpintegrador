@@ -12,11 +12,10 @@ public class AppEcommerce { //patron singleton
     private static AppEcommerce instanciaUnica;
     private final List<Item> catalogo = new ArrayList<>();
     private final List<Pedido> historialDePedidos= new ArrayList <>();
-    private final List<Reporte> reportes = new ArrayList <>();
-    // Constructor PRIVADO: nadie desde afuera puede hacer "new Catalogo()"
+
     private AppEcommerce() {}
 
-    // Método global para obtener la única instancia
+
     public static AppEcommerce getInstancia() {
         if (instanciaUnica == null) {
             instanciaUnica = new AppEcommerce();
@@ -54,8 +53,5 @@ public class AppEcommerce { //patron singleton
 		return historialDePedidos;
 	}
 
-	public List<Reporte> getReportes() {
-		return reportes;
-	}
 	
 }
