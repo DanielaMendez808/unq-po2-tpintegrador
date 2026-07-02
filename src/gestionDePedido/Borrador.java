@@ -11,12 +11,11 @@ public class Borrador extends EstadoDePedido{
 	public void agregarItem(Item item ) {
 		item.validarQueHayStockDelItem();
 		pedido.getCarrito().add(item);
-		item.decrementarStock();
+		
 	}
 	@Override
 	public void quitarItem(Item item) {
 		pedido.validarQueElItemEstaEnElCarrito(item);
-		item.incrementarStock();
 		pedido.getCarrito().remove(item);
 		
 	}

@@ -16,4 +16,9 @@ public class EnvioEstandar implements MetodoDeEnvio {
 		return TipoDeMetodo.ESTANDAR;
 	}
 
+	public EnvioEstandar() {
+		super();
+	}
+	
+
 }

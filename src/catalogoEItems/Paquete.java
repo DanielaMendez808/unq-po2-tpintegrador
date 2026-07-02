@@ -10,7 +10,7 @@ import gestionDePedido.Sucursal;
 public class Paquete extends Item {
 	private List <Item> itemsDelPaquete = new ArrayList<>();
 ///////////CONSTRUCTOR/////////////
-	public Paquete(String nombre, String descripcion, ArrayList<Item> itemsDelPaquete, double descuento, String categoria, Sucursal sucursal) {
+	public Paquete(String nombre, String descripcion, List<Item> itemsDelPaquete, double descuento, String categoria, Sucursal sucursal) {
 		super(
 				nombre, 
 				descripcion, 

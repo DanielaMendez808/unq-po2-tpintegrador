@@ -19,7 +19,7 @@ public class Usuario {
 	List<Comprobante> comprobantes = new ArrayList<> ();
 	
 	public Usuario(int dni, String nombre, String cbu, String billeteraVirtual, String tarjeta,
-			       String email, Direccion dirección, Sucursal sucursalPref) {
+			       String email, Direccion dirección, Sucursal sucursalPref,MetodoDeEnvio envioPreferido,List<Comprobante> comprobantes) {
 		this.DNI = dni;
 		this.nombre = nombre;
 		this.cbu = cbu;
@@ -28,6 +28,8 @@ public class Usuario {
 		this.email = email;
 		this.dirección = dirección;
 		this.sucursalPreferida = sucursalPref;
+		this.envioPreferido=envioPreferido;
+		this.comprobantes=new ArrayList <>();
 	}
 	
 	public void agregarComprobante(Comprobante comprobante) {
