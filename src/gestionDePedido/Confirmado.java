@@ -1,5 +1,7 @@
 package gestionDePedido;
 
+import notificaciones.PedidoObserver;
+
 public class Confirmado extends EstadoDePedido{
 	public Confirmado(Pedido pedido) {
 		super(pedido);
@@ -12,5 +14,9 @@ public class Confirmado extends EstadoDePedido{
 		pedido.reponerStock();
 		pedido.setEstadoDePedido(new Cancelado(pedido));
 	}
-	
+	@Override
+	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {
+		suscriptor.hagoAlgoCuandoElPedidoSeConfirma(pedido);
+		
+	}
 }

@@ -2,6 +2,7 @@ package gestionDePedido;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.Item;
+import notificaciones.PedidoObserver;
 
 public abstract class EstadoDePedido {
 	
@@ -12,6 +13,9 @@ public abstract class EstadoDePedido {
 		super();
 		this.pedido=pedido;
 	}
+	
+	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {}
+	
 	public void agregarItem(Item item) {
         throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
     }

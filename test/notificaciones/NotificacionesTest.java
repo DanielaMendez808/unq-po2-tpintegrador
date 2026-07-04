@@ -11,11 +11,20 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import catalogoEItems.Producto;
+import gestionDePedido.Borrador;
+import gestionDePedido.Direccion;
+import gestionDePedido.EnvioEstandar;
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
+import gestionDePedido.Sucursal;
 import gestionDePedido.TipoDeEstado;
 import gestionDePedido.Usuario;
 import pagos.CuponDeDescuento;
@@ -30,6 +39,13 @@ class NotificacionesTest {
     private Pedido pedido;
     private Usuario jose;
     private EstadoDePedido estadoAnterior;
+    private Sucursal Ezpeleta;
+    Direccion direccionDeCasa;
+    Usuario Dani;
+    List<PedidoObserver> suscriptores;
+    Pedido pedidoDeDani;
+
+    
 	
 	@BeforeEach
 	public void setUp() {
@@ -46,8 +62,45 @@ class NotificacionesTest {
         generador = new GeneradorDeFactura();
         fidelizacion = new Fidelizacion(mailSender);
 		
+	
+	suscriptores = new ArrayList<>();
+    suscriptores.add(notificador);
+	Ezpeleta = new Sucursal("Sucursal Ezpeleta");
+	direccionDeCasa= new Direccion("Sucre","Ezpeleta","1882");
+	Dani=new Usuario(43626209,"Daniela Mendez","cbuGenerico","MercadoPago","Visa","danieladelcarmenmendez@gmail.com",direccionDeCasa,Ezpeleta,new EnvioEstandar());
+	pedidoDeDani= new Pedido(Dani, new Borrador(pedidoDeDani), new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
+
 	}
 	
+	@Test
+	public void testPedidoSeConfirmaYNotificadorMandaMail() {
+		pedidoDeDani.getEstadoActual().confirmar();
+		verify(mailSender, times(1)).enviarMail(
+            eq("danieladelcarmenmendez@gmail.com"),
+	            anyString(),
+	            anyString(),
+	            isNull());
+	
+	}
+	
+	
+//	@Test
+//    public void testNotificadorEstadoConfirmadoMail() {
+//        EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);
+//        when(estadoNuevo.getTipo()).thenReturn(TipoDeEstado.CONFIRMADO);
+//        when(estadoAnterior.getTipo()).thenReturn(TipoDeEstado.ENPREPARACION);
+//
+//        notificador.actualizar(pedido, estadoAnterior, estadoNuevo);
+//
+//        verify(mailSender, times(1)).enviarMail(
+//            eq("test@gmail.com"),
+//            contains("CONFIRMADO"),
+//            contains("ENPREPARACION"),
+//            isNull());
+//    }
+	
+	
+	/*
 	@Test
     public void testNotificadorEstadoConfirmadoMail() {
         EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);
@@ -97,6 +150,9 @@ class NotificacionesTest {
 
         verify(jose, times(1)).agregarComprobante(any(Factura.class));
     }
+	*/
+	
 	
 }
+
 

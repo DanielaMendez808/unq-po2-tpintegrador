@@ -1,6 +1,7 @@
 package gestionDePedido;
 
 import catalogoEItems.Item;
+import notificaciones.PedidoObserver;
 
 public class Borrador extends EstadoDePedido{
 	public Borrador(Pedido pedido){
@@ -33,5 +34,7 @@ public class Borrador extends EstadoDePedido{
 	public void cancelar() {
 		pedido.setEstadoDePedido(new Cancelado(pedido));
 	}
+
+	
 
 }

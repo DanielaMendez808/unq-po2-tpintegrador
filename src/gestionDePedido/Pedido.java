@@ -37,10 +37,19 @@ public class Pedido {
 	}
 
 	/////////////////////ESTADO DE PEDIDO/////////////////////////////////////
+	//public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
+	//	EstadoDePedido anterior = this.estadoActual;
+	//	this.estadoActual= nuevoEstado;
+	//	this.notificar(anterior);
+	//}
 	public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
-		EstadoDePedido anterior = this.estadoActual;
 		this.estadoActual= nuevoEstado;
-		this.notificar(anterior, nuevoEstado);
+		this.notificar();
+	}
+	private void notificar() {
+		for(PedidoObserver suscriptor : getSuscriptores()) {
+			this.getEstadoActual().actualizar(suscriptor,this);
+		}
 	}
 	
 	public void reponerStock() {
@@ -135,11 +144,12 @@ public class Pedido {
 	}
 	
 	//private para que nadie modifique
-	private void notificar(EstadoDePedido anterior, EstadoDePedido nuevo) {
-		for(PedidoObserver suscriptor : getSuscriptores()) {
-			suscriptor.actualizar(this, anterior, nuevo);
-		}
-	}
+	//private void notificar(EstadoDePedido anterior, EstadoDePedido nuevo) {
+	//	for(PedidoObserver suscriptor : getSuscriptores()) {
+	//		suscriptor.actualizar(this, anterior, nuevo);
+	//	}
+	//}
+	
 	
 	public void setEnvio(Direccion direccion, Sucursal sucursal,  MetodoDeEnvio metodo) {
 		this.setMetodoDeEnvio(metodo, sucursal);

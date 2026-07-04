@@ -2,6 +2,8 @@ package gestionDePedido;
 
 import java.time.LocalDate;
 
+import notificaciones.PedidoObserver;
+
 public class Enviado extends EstadoDePedido {
 	public Enviado(Pedido pedido) {
 		super(pedido);
@@ -15,4 +17,10 @@ public class Enviado extends EstadoDePedido {
 		pedido.reembolsarCostoDeProductos();
 		pedido.setEstadoDePedido(new Cancelado(pedido));
 	}
+	@Override
+	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {
+		suscriptor.hagoAlgoCuandoElPedidoSeEnvia(pedido);
+		
+	}
+	
 }
