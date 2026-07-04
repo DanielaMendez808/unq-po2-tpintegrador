@@ -74,6 +74,12 @@ class NotificacionesTest {
 	
 	@Test
 	public void testPedidoSeConfirmaYNotificadorMandaMail() {
+		//lo confirmo porque ya lo cree con estado borrador
+		// confirmar gatilla el setEstado del pedido
+		// el setEstado cambia el estado actual del pedido y gatilla notificar
+		//notificar gatilla el actualizar del estado Confirmar para todos los suscriptores
+		//actualizar manda a cada suscriptor el metodo "hagoAlgoCuandoElPedidoSeConfirma"
+		//como en PedidoObserver ese metodo esta sin definir, solo las clases que hereden PedidoObserver y le hagan override, van a "notificarse" de cuando el pedido se actualizo.
 		pedidoDeDani.getEstadoActual().confirmar();
 		verify(mailSender, times(1)).enviarMail(
             eq("danieladelcarmenmendez@gmail.com"),
