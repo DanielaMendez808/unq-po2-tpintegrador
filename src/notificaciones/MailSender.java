@@ -2,8 +2,10 @@ package notificaciones;
 
 import pagos.Comprobante;
 
-public interface MailSender {
+public class MailSender { //es interfaz
 	
-	void enviarMail(String direccionDestino, String titulo, String mensaje, Comprobante adjunto);
+	public static void enviarMail(String direccionDestino, String titulo, String mensaje, Comprobante adjunto) {
+		//simulacion libreria
+	}
 
 }

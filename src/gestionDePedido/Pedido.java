@@ -1,7 +1,11 @@
 package gestionDePedido;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.AppEcommerce;
@@ -18,22 +22,21 @@ public class Pedido {
 	private Sucursal sucursalElegida;
 	private String idPago;
 	private LocalDate fecha;
-	private List<PedidoObserver> suscriptores = new ArrayList <>();
+	private Map<EstadoDePedido, Set<PedidoObserver>> suscriptores = new HashMap <>();
 	
 	public double precioAPagar() {
 		return carrito.stream().mapToDouble(item->item.precioBaseCalculado()).sum();
 		
 	}
 	
-	public Pedido(Usuario usuario, EstadoDePedido estadoActual, List<Item> carrito, LocalDate fecha,
-			List<PedidoObserver> suscriptores) {
+	public Pedido(Usuario usuario, EstadoDePedido estadoActual, List<Item> carrito, LocalDate fecha) {
 		super();
 		this.usuario = usuario;
 		this.estadoActual = new Borrador(this);
 		this.carrito = new ArrayList <>(); //admite items repetidos;
 		this.fecha = fecha;
-		this.suscriptores = suscriptores;
 		AppEcommerce.getInstancia().agregarPedidoAHistorial(this);
+		AppEcommerce.getInstancia().setearSubscribers(this);
 	}
 
 	/////////////////////ESTADO DE PEDIDO/////////////////////////////////////
@@ -122,21 +125,28 @@ public class Pedido {
 		this.fecha = fecha;
 	}
 	
-	public List<PedidoObserver> getSuscriptores() {
-		return suscriptores;
+	public Set<PedidoObserver> getSuscriptores() {
+		Set<PedidoObserver> subs = new HashSet<>();
+	    for (Set<PedidoObserver> lista : suscriptores.values()) {
+	    	subs.addAll(lista);
+	    }
+	    return subs;
 	}
 	
-	public void agregarSuscriptor(PedidoObserver suscriptor) {
-		getSuscriptores().add(suscriptor);
+	public void agregarSuscriptor(EstadoDePedido estado, PedidoObserver suscriptor) {
+		Set<PedidoObserver> setDeEstado = suscriptores.get(estado);
+	    suscriptores.put(estado, setDeEstado);
 	}
 	
-	public void eliminarSuscriptor(PedidoObserver suscriptor) {
-		getSuscriptores().remove(suscriptor);
+	public void eliminarSuscriptor(EstadoDePedido estado, PedidoObserver suscriptor) {
+		Set<PedidoObserver> setDeEstado = suscriptores.get(estado);
+		setDeEstado.remove(suscriptor);
 	}
 	
 	//private para que nadie modifique
 	private void notificar(EstadoDePedido anterior, EstadoDePedido nuevo) {
-		for(PedidoObserver suscriptor : getSuscriptores()) {
+		Set<PedidoObserver> subsANotificar = suscriptores.get(nuevo);
+		for(PedidoObserver suscriptor : subsANotificar) {
 			suscriptor.actualizar(this, anterior, nuevo);
 		}
 	}

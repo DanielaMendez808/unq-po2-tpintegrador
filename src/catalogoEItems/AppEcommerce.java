@@ -1,10 +1,22 @@
 package catalogoEItems;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import Exceptions.ErrorDeCatalogo;
+import gestionDePedido.Cancelado;
+import gestionDePedido.Confirmado;
+import gestionDePedido.Entregado;
+import gestionDePedido.Enviado;
+import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
+import notificaciones.Fidelizacion;
+import notificaciones.GeneradorDeFactura;
+import notificaciones.MailSender;
+import notificaciones.NotificadorDeEmail;
+import notificaciones.PedidoObserver;
 import reportes.Reporte;
 
 public class AppEcommerce { //patron singleton
@@ -13,7 +25,7 @@ public class AppEcommerce { //patron singleton
     private final List<Item> catalogo = new ArrayList<>();
     private final List<Pedido> historialDePedidos= new ArrayList <>();
     private final List<Reporte> reportes = new ArrayList <>();
-
+    private final Set<PedidoObserver> suscriptores = new HashSet<>();
 
     private AppEcommerce() {}
 
@@ -23,6 +35,7 @@ public class AppEcommerce { //patron singleton
             instanciaUnica = new AppEcommerce();
         }
         return instanciaUnica;
+        
     }
     ////MENSAJES PARA CONSTRUCTORES DE ITEM Y PEDIDO//////
 
@@ -59,5 +72,20 @@ public class AppEcommerce { //patron singleton
 		return reportes;
 	}
 
-	
+
+	public void setearSubscribers(Pedido pedido) {
+		NotificadorDeEmail notificador = new NotificadorDeEmail();
+		GeneradorDeFactura generadorDeFactura = new GeneradorDeFactura();
+		Fidelizacion fidelizacion = new Fidelizacion();
+		EstadoDePedido confirmado = new Confirmado(pedido);
+		EstadoDePedido enviado = new Enviado(pedido);
+		EstadoDePedido entregado = new Entregado(pedido);
+		EstadoDePedido cancelado = new Cancelado(pedido);
+		pedido.agregarSuscriptor(confirmado, notificador);
+		pedido.agregarSuscriptor(enviado, notificador);
+		pedido.agregarSuscriptor(entregado, notificador);
+		pedido.agregarSuscriptor(entregado, generadorDeFactura);
+		pedido.agregarSuscriptor(cancelado, fidelizacion);
+	}
+
 }
