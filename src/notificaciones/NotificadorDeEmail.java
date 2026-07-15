@@ -2,9 +2,9 @@ package notificaciones;
 
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 
-public class NotificadorDeEmail extends PedidoObserver {
+
+public class NotificadorDeEmail implements InteresadosEnConfirmacion,InteresadosEnEnvio,InteresadosEnEntrega {
 	
 	private MailSender mailSender;
 	

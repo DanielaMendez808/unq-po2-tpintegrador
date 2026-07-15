@@ -8,7 +8,6 @@ import java.util.Map;
 
 import catalogoEItems.Item;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 
 public class ReporteDeProductosMasVendidos implements Reporte {
 	

@@ -2,11 +2,10 @@ package notificaciones;
 
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 import pagos.Comprobante;
 import pagos.CuponDeDescuento;
 
-public class Fidelizacion  extends PedidoObserver {
+public class Fidelizacion  implements InteresadosEnCancelacion {
 	
 	private MailSender mailSender;
 	

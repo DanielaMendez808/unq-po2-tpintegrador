@@ -7,7 +7,6 @@ import notificaciones.PedidoObserver;
 public abstract class EstadoDePedido {
 	
 	protected Pedido pedido;
-	protected TipoDeEstado tipo;
 	
 	protected EstadoDePedido(Pedido pedido) {
 		super();
@@ -17,10 +16,10 @@ public abstract class EstadoDePedido {
 	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {}
 	
 	public void agregarItem(Item item) {
-        throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
+        throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + pedido.getEstadoActual());
     }
 	public void quitarItem(Item item) {
-		throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
+		throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + pedido.getEstadoActual());
 	}
 	public void confirmar() {
 		throw new ErrorAlCambiarEstadoDePedido("No se puede confirmar el pedido desde este estado");
@@ -36,14 +35,6 @@ public abstract class EstadoDePedido {
 	}
 	public void entregar() {
 		throw new ErrorAlCambiarEstadoDePedido("No se puede entregar  el pedido desde este estado");
-	}
-	
-	public TipoDeEstado getTipo() {
-		return tipo;
-	}
-	
-	public void setTipo(TipoDeEstado tipo) {
-		this.tipo = tipo;
 	}
 
 }

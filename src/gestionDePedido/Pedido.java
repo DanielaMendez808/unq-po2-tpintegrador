@@ -2,6 +2,7 @@ package gestionDePedido;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.AppEcommerce;
@@ -18,7 +19,8 @@ public class Pedido {
 	private Sucursal sucursalElegida;
 	private String idPago;
 	private LocalDate fecha;
-	private List<PedidoObserver> suscriptores = new ArrayList <>();
+	private GestorDeCambiosGDA gestor;
+
 	
 	public double precioAPagar() {
 		return carrito.stream().mapToDouble(item->item.precioBaseCalculado()).sum();
@@ -32,7 +34,6 @@ public class Pedido {
 		this.estadoActual = new Borrador(this);
 		this.carrito = new ArrayList <>(); //admite items repetidos;
 		this.fecha = fecha;
-		this.suscriptores = suscriptores;
 		AppEcommerce.getInstancia().agregarPedidoAHistorial(this);
 	}
 
@@ -44,14 +45,7 @@ public class Pedido {
 	//}
 	public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
 		this.estadoActual= nuevoEstado;
-		this.notificar();
 	}
-	private void notificar() {
-		for(PedidoObserver suscriptor : getSuscriptores()) {
-			this.getEstadoActual().actualizar(suscriptor,this);
-		}
-	}
-	
 	public void reponerStock() {
 		carrito.stream().forEach(item->item.incrementarStock());
 		carrito.clear();
@@ -130,19 +124,6 @@ public class Pedido {
 	public void setFecha(LocalDate fecha) {
 		this.fecha = fecha;
 	}
-	
-	public List<PedidoObserver> getSuscriptores() {
-		return suscriptores;
-	}
-	
-	public void agregarSuscriptor(PedidoObserver suscriptor) {
-		getSuscriptores().add(suscriptor);
-	}
-	
-	public void eliminarSuscriptor(PedidoObserver suscriptor) {
-		getSuscriptores().remove(suscriptor);
-	}
-	
 	//private para que nadie modifique
 	//private void notificar(EstadoDePedido anterior, EstadoDePedido nuevo) {
 	//	for(PedidoObserver suscriptor : getSuscriptores()) {
@@ -162,6 +143,14 @@ public class Pedido {
 
 	public EstadoDePedido getEstadoActual() {
 		return estadoActual;
+	}
+
+	public GestorDeCambiosGDA getGestor() {
+		return gestor;
+	}
+
+	public void setGestor(GestorDeCambiosGDA gestor) {
+		this.gestor = gestor;
 	}
 
 }

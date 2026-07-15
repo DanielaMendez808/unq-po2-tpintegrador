@@ -6,7 +6,6 @@ import notificaciones.PedidoObserver;
 public class Borrador extends EstadoDePedido{
 	public Borrador(Pedido pedido){
 		super(pedido);
-		setTipo(TipoDeEstado.BORRADOR);
 	}
 	@Override
 	public void agregarItem(Item item ) {
@@ -29,10 +28,12 @@ public class Borrador extends EstadoDePedido{
 			                pedido.getUsuario().getEnvioPreferido());
 			pedido.decrementarStock();
 			pedido.setEstadoDePedido(new Confirmado(pedido));
+			pedido.getGestor().notificarQueElPedidoSeConfirmo(pedido);
 	}
 	@Override
 	public void cancelar() {
 		pedido.setEstadoDePedido(new Cancelado(pedido));
+		pedido.getGestor().notificarQueElPedidoSeCancelo(pedido);
 	}
 
 	
