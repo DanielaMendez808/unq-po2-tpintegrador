@@ -1,6 +1,7 @@
 package gestionDePedido;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -23,18 +24,29 @@ public class Pedido {
 	private String idPago;
 	private LocalDate fecha;
 	private Map<EstadoDePedido, Set<PedidoObserver>> suscriptores = new HashMap <>();
+	private EstadoDePedido confirmado;
+	private EstadoDePedido enviado;
+	private EstadoDePedido entregado;
+	private EstadoDePedido cancelado;
+	private EstadoDePedido enPreparacion;
+	private EstadoDePedido borrador;
 	
 	public double precioAPagar() {
 		return carrito.stream().mapToDouble(item->item.precioBaseCalculado()).sum();
 		
 	}
 	
-	public Pedido(Usuario usuario, EstadoDePedido estadoActual, List<Item> carrito, LocalDate fecha) {
-		super();
+	public Pedido(Usuario usuario, LocalDate fecha) {
 		this.usuario = usuario;
-		this.estadoActual = new Borrador(this);
+		this.borrador = new Borrador(this);
+		this.estadoActual = borrador;
 		this.carrito = new ArrayList <>(); //admite items repetidos;
 		this.fecha = fecha;
+		this.confirmado = new Confirmado(this);
+		this.enviado = new Enviado(this);
+		this.entregado = new Entregado(this);
+		this.cancelado = new Cancelado(this);
+		this.enPreparacion = new EnPreparacion(this);
 		AppEcommerce.getInstancia().agregarPedidoAHistorial(this);
 		AppEcommerce.getInstancia().setearSubscribers(this);
 	}
@@ -134,7 +146,11 @@ public class Pedido {
 	}
 	
 	public void agregarSuscriptor(EstadoDePedido estado, PedidoObserver suscriptor) {
-		Set<PedidoObserver> setDeEstado = suscriptores.get(estado);
+	    Set<PedidoObserver> setDeEstado = suscriptores.get(estado);
+	    if (setDeEstado == null) {
+	        setDeEstado = new HashSet<>();
+	    }
+	    setDeEstado.add(suscriptor);
 	    suscriptores.put(estado, setDeEstado);
 	}
 	
@@ -145,7 +161,7 @@ public class Pedido {
 	
 	//private para que nadie modifique
 	private void notificar(EstadoDePedido anterior, EstadoDePedido nuevo) {
-		Set<PedidoObserver> subsANotificar = suscriptores.get(nuevo);
+		Set<PedidoObserver> subsANotificar = suscriptores.getOrDefault(nuevo, Collections.emptySet());
 		for(PedidoObserver suscriptor : subsANotificar) {
 			suscriptor.actualizar(this, anterior, nuevo);
 		}
@@ -162,6 +178,30 @@ public class Pedido {
 
 	public EstadoDePedido getEstadoActual() {
 		return estadoActual;
+	}
+	
+	public EstadoDePedido getConfirmado() {
+        return confirmado;
+    }
+
+	public EstadoDePedido getEnviado() {
+		return enviado;
+	}
+
+	public EstadoDePedido getEntregado() {
+		return entregado;
+	}
+
+	public EstadoDePedido getCancelado() {
+		return cancelado;
+	}
+	
+	public EstadoDePedido getEnPreparacion() {
+		return enPreparacion;
+	}
+	
+	public EstadoDePedido getBorrador() {
+		return borrador;
 	}
 
 }

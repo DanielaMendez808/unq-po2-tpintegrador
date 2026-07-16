@@ -40,9 +40,6 @@ class TestPedido {
 	private Sucursal Quilmes;
 	private Direccion direccionDeCasa;
 	
-	
-	
-	
 	@BeforeEach
 	void setUp() {
 		AppEcommerce.getInstancia().getHistorialDePedidos().clear();
@@ -71,14 +68,14 @@ class TestPedido {
         Dani=new Usuario(43626209,"Daniela Mendez","cbuGenerico","MercadoPago","Visa","danieladelcarmenmendez@gmail.com",direccionDeCasa,Ezpeleta,new EnvioEstandar());
         DaniConEnvioExpress =new Usuario(43626209,"Daniela Mendez","cbuGenerico","MercadoPago","Visa","danieladelcarmenmendez@gmail.com",direccionDeCasa,Ezpeleta,metodoDeEnvioConCosto);
         
-        pedidoDeDani= new Pedido(Dani, new Borrador(pedido), new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
+        pedidoDeDani= new Pedido(Dani, LocalDate.of(2026, 9, 6));
         
-        pedidoDeDaniConEnvioExpress= new Pedido(DaniConEnvioExpress, new Borrador(pedido), new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
+        pedidoDeDaniConEnvioExpress= new Pedido(DaniConEnvioExpress, LocalDate.of(2026, 9, 6));
         
         
         confirmado= new Confirmado(pedido);
         
-        pedido= new Pedido(usuario, new Borrador(pedido), new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
+        pedido= new Pedido(usuario, LocalDate.of(2026, 9, 6));
         confirmado= new Confirmado(pedido);
         
         when(item1.precioBaseCalculado()).thenReturn(150.0);
@@ -88,8 +85,7 @@ class TestPedido {
 
 	@Test
 	void TestCreoUnPedidoYSeAgregaAApp() {
-		EstadoDePedido estadoProntoASerSuplantado = mock(EstadoDePedido.class);
-        Pedido pedido = new Pedido(usuario, estadoProntoASerSuplantado, new ArrayList<>(), LocalDate.of(2026, 9, 6), suscriptores);
+        Pedido pedido = new Pedido(usuario, LocalDate.of(2026, 9, 6));
         assertTrue(AppEcommerce.getInstancia().getHistorialDePedidos().contains(pedido));
 	}
 	
@@ -194,8 +190,7 @@ class TestPedido {
 	}
 	@Test
 	void testGetMetodoDeEnvio() {
-		//uso de comparacion con enumerativos
-		assertEquals(metodoDeEnvioConCosto.getTipo(),DaniConEnvioExpress.getEnvioPreferido().getTipo());
+		assertEquals(metodoDeEnvioConCosto,DaniConEnvioExpress.getEnvioPreferido());
 	}
 	@Test
 	void testGetSucursalDePedido() {

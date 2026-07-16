@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import catalogoEItems.Item;
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 
 class ReporteDeProductosMasVendidosTest {
 
@@ -24,7 +23,8 @@ class ReporteDeProductosMasVendidosTest {
     private Pedido valido;
     private Pedido fueraDePeriodo;
     private Pedido estadoInvalido;
-    private EstadoDePedido estado;
+    private EstadoDePedido entregado;
+    private EstadoDePedido enPreparacion;
     private ReporteDeProductosMasVendidos reporte;
     private List<Pedido> pedidos;
     private Item mouse;
@@ -45,23 +45,22 @@ class ReporteDeProductosMasVendidosTest {
         when(teclado.precioBaseCalculado()).thenReturn(3000.00);
         
         valido = mock(Pedido.class);
-        estado = mock(EstadoDePedido.class);
-        when(estado.getTipo()).thenReturn(TipoDeEstado.ENTREGADO);
-        when(valido.getEstadoActual()).thenReturn(estado);
+        entregado = mock(EstadoDePedido.class);
+        when(valido.getEntregado()).thenReturn(entregado);
+        when(valido.getEstadoActual()).thenReturn(entregado);
         when(valido.getFecha()).thenReturn(LocalDate.of(2026, 1, 5));
         when(valido.getCarrito()).thenReturn(Arrays.asList(mouse, mouse, teclado));
         
         fueraDePeriodo = mock(Pedido.class);
-        estado = mock(EstadoDePedido.class);
-        when(estado.getTipo()).thenReturn(TipoDeEstado.ENTREGADO);
-        when(fueraDePeriodo.getEstadoActual()).thenReturn(estado);
+        when(fueraDePeriodo.getEntregado()).thenReturn(entregado);
+        when(fueraDePeriodo.getEstadoActual()).thenReturn(entregado);
         when(fueraDePeriodo.getFecha()).thenReturn(LocalDate.of(2026, 5, 15));
         when(fueraDePeriodo.getCarrito()).thenReturn(Arrays.asList(teclado, teclado));
         
         estadoInvalido = mock(Pedido.class);
-        estado = mock(EstadoDePedido.class);
-        when(estado.getTipo()).thenReturn(TipoDeEstado.ENPREPARACION);
-        when(estadoInvalido.getEstadoActual()).thenReturn(estado);
+        enPreparacion = mock(EstadoDePedido.class);
+        when(estadoInvalido.getEntregado()).thenReturn(entregado);
+        when(estadoInvalido.getEstadoActual()).thenReturn(enPreparacion);
         when(estadoInvalido.getFecha()).thenReturn(LocalDate.of(2026, 1, 10));
         when(estadoInvalido.getCarrito()).thenReturn(Collections.emptyList());
         

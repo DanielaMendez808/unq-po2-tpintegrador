@@ -86,18 +86,4 @@ class MetodosDeEnvioTest {
         assertEquals(sucursal, sucursalElegida);
     }
     
-    @Test
-    void testGetTipoEstandar() {
-        TipoDeMetodo tipo = estandar.getTipo();
-        
-        assertEquals(TipoDeMetodo.ESTANDAR, tipo);
-    }
-    
-    @Test
-    void testGetTipoRetiro() {
-        TipoDeMetodo tipo = retiro.getTipo();
-        
-        assertEquals(TipoDeMetodo.RETIRO, tipo);
-    }
-    
 }

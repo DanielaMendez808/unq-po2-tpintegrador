@@ -6,17 +6,16 @@ import catalogoEItems.Item;
 public abstract class EstadoDePedido {
 	
 	protected Pedido pedido;
-	protected TipoDeEstado tipo;
 	
 	protected EstadoDePedido(Pedido pedido) {
 		super();
 		this.pedido=pedido;
 	}
 	public void agregarItem(Item item) {
-        throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
+        throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + getClass().getSimpleName());
     }
 	public void quitarItem(Item item) {
-		throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + this.getTipo());
+		throw new ErrorAlCambiarEstadoDePedido("No se pueden agregar ítems en el estado actual: " + getClass().getSimpleName());
 	}
 	public void confirmar() {
 		throw new ErrorAlCambiarEstadoDePedido("No se puede confirmar el pedido desde este estado");
@@ -32,14 +31,6 @@ public abstract class EstadoDePedido {
 	}
 	public void entregar() {
 		throw new ErrorAlCambiarEstadoDePedido("No se puede entregar  el pedido desde este estado");
-	}
-	
-	public TipoDeEstado getTipo() {
-		return tipo;
-	}
-	
-	public void setTipo(TipoDeEstado tipo) {
-		this.tipo = tipo;
 	}
 
 }

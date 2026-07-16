@@ -28,8 +28,4 @@ public class RetiroEnSucursal implements MetodoDeEnvio {
 		return this.sucursal;
 	}
 	
-	public TipoDeMetodo getTipo() {
-		return TipoDeMetodo.RETIRO;
-	}
-	
 }

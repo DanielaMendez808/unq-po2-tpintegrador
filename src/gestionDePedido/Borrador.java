@@ -5,7 +5,6 @@ import catalogoEItems.Item;
 public class Borrador extends EstadoDePedido{
 	public Borrador(Pedido pedido){
 		super(pedido);
-		setTipo(TipoDeEstado.BORRADOR);
 	}
 	@Override
 	public void agregarItem(Item item ) {
@@ -27,11 +26,11 @@ public class Borrador extends EstadoDePedido{
 					        pedido.getUsuario().getSucursalPreferida(),
 			                pedido.getUsuario().getEnvioPreferido());
 			pedido.decrementarStock();
-			pedido.setEstadoDePedido(new Confirmado(pedido));
+			pedido.setEstadoDePedido(pedido.getConfirmado());
 	}
 	@Override
 	public void cancelar() {
-		pedido.setEstadoDePedido(new Cancelado(pedido));
+		pedido.setEstadoDePedido(pedido.getCancelado());
 	}
 
 }
