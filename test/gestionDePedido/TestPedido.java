@@ -72,11 +72,8 @@ class TestPedido {
         
         pedidoDeDaniConEnvioExpress= new Pedido(DaniConEnvioExpress, LocalDate.of(2026, 9, 6));
         
-        
-        confirmado= new Confirmado(pedido);
-        
         pedido= new Pedido(usuario, LocalDate.of(2026, 9, 6));
-        confirmado= new Confirmado(pedido);
+        confirmado = pedido.getConfirmado();
         
         when(item1.precioBaseCalculado()).thenReturn(150.0);
         when(item2.precioBaseCalculado()).thenReturn(250.0);
@@ -207,7 +204,45 @@ class TestPedido {
 		assertEquals(LocalDate.of(2026, 7, 2),pedidoDeDani.getFecha());
 	}
 	
+	@Test
+	void testAgregarSuscriptor() {
+	    int cantidadInicial = pedido.getSuscriptores().size();
+	    assertEquals(3, pedido.getSuscriptores().size());
+
+	    pedido.agregarSuscriptor(confirmado, observer);
+
+	    assertTrue(pedido.getSuscriptores().contains(observer));
+	    assertEquals(cantidadInicial + 1, pedido.getSuscriptores().size());
+	}
 	
+	@Test
+	void testEliminarSuscriptor() {
+	    pedido.agregarSuscriptor(confirmado, observer);
+
+	    pedido.eliminarSuscriptor(confirmado, observer);
+
+	    assertFalse(pedido.getSuscriptores().contains(observer));
+	}
 	
+	@Test
+	void testGetSuscriptores() {
+	    PedidoObserver observer2 = mock(PedidoObserver.class);
+
+	    pedido.agregarSuscriptor(confirmado, observer);
+	    pedido.agregarSuscriptor(pedido.getEntregado(), observer2);
+
+	    assertTrue(pedido.getSuscriptores().contains(observer));
+	    assertTrue(pedido.getSuscriptores().contains(observer2));
+	}
+	
+	@Test
+	void testAgregarSuscriptorDobleEnSet() {
+	    int cantidadInicial = pedido.getSuscriptores().size();
+
+	    pedido.agregarSuscriptor(confirmado, observer);
+	    pedido.agregarSuscriptor(confirmado, observer);
+
+	    assertEquals(cantidadInicial + 1, pedido.getSuscriptores().size());
+	}
 
 }
