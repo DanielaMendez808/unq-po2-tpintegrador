@@ -3,6 +3,7 @@ package gestionDePedido;
 import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.Item;
 import notificaciones.PedidoObserver;
+import notificaciones.Interes;
 
 public abstract class EstadoDePedido {
 	
@@ -12,6 +13,7 @@ public abstract class EstadoDePedido {
 		super();
 		this.pedido=pedido;
 	}
+	public abstract Interes getInteresAsociado();
 	
 	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {}
 	

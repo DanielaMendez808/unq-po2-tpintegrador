@@ -1,54 +1,56 @@
 package gestionDePedido;
 
-import java.util.List;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import notificaciones.InteresadosEnCancelacion;
-import notificaciones.InteresadosEnConfirmacion;
-import notificaciones.InteresadosEnEntrega;
-import notificaciones.InteresadosEnEnvio;
+import notificaciones.Fidelizacion;
+import notificaciones.GeneradorDeFactura;
+import notificaciones.Interes;
+import notificaciones.MailSender;
+import notificaciones.NotificadorDeEmail;
 import notificaciones.PedidoObserver;
 
 public class GestorDeCambiosGDA { //posible patron singleton y cuando lo creo, creo el map con todos los estados de un Pedido?
-	private Set<InteresadosEnConfirmacion> suscriptosAConfirmacion;
-	private Set<InteresadosEnEnvio> suscriptosAEnvio;
-	private Set<InteresadosEnEntrega> suscriptosAEntrega;
-	private Set<InteresadosEnCancelacion> suscriptosACancelacion;
+    private static GestorDeCambiosGDA instanciaUnica;
+	private Map<Interes,Set<PedidoObserver>> interesados;
+	private MailSender mailSender;
 	
-	public void registrarParaNotificacionDeConfirmacion(Pedido pedido, InteresadosEnConfirmacion observador){
-		suscriptosAConfirmacion.add(observador);
+	private GestorDeCambiosGDA() {
+        this.interesados = new HashMap<>();
+        
+        for (Interes interes : Interes.values()) {
+            this.interesados.put(interes, new HashSet<>());
+        }
+    }
+	
+	public static GestorDeCambiosGDA getInstancia() {
+        if (instanciaUnica == null) {
+            instanciaUnica = new GestorDeCambiosGDA();
+        }
+        return instanciaUnica;
+    }
+	
+	public void registrarInteres(PedidoObserver observador, Interes interes) {
+		Set<PedidoObserver> observadores = interesados.get(interes);
+		    observadores.add(observador);
 	}
-	public void notificarQueElPedidoSeConfirmo(Pedido pedido) {
-		for(InteresadosEnConfirmacion interesado : suscriptosAConfirmacion) {
-			interesado.hagoAlgoCuandoElPedidoSeConfirma(pedido);
+		
+	public void notificar(Pedido pedido, EstadoDePedido anterior, EstadoDePedido nuevo, Interes interes) {
+		Set<PedidoObserver> observadores = interesados.get(interes);
+		for(PedidoObserver observador : observadores) {
+		observador.actualizar(pedido,anterior,nuevo);
 		}
 	}
-	//////////////////////////////////
-	public void registrarParaNotificacionDeEnvio(Pedido pedido, InteresadosEnEnvio observador){
-		suscriptosAEnvio.add(observador);
+	public void agregarObservadores(Pedido pedido) {
+		registrarInteres(new Fidelizacion (this.mailSender), Interes.CANCELACION);
+		registrarInteres(new NotificadorDeEmail(this.mailSender),Interes.CONFIRMACION);
+		registrarInteres(new NotificadorDeEmail(this.mailSender),Interes.ENTREGA);
+		registrarInteres(new NotificadorDeEmail(this.mailSender),Interes.ENVIO);
+		registrarInteres(new GeneradorDeFactura(),Interes.ENTREGA);
 	}
-	public void notificarQueElPedidoSeEnvio(Pedido pedido) {
-		for(InteresadosEnEnvio interesado : suscriptosAEnvio) {
-			interesado.hagoAlgoCuandoElPedidoSeEnvia(pedido);
-		}
-	}
-	//////////////////////////
-	public void registrarParaNotificacionDeEntrega(Pedido pedido, InteresadosEnEntrega observador){
-		suscriptosAEntrega.add(observador);
-	}
-	public void notificarQueElPedidoSeEntrego(Pedido pedido) {
-		for(InteresadosEnEntrega interesado : suscriptosAEntrega) {
-			interesado.hagoAlgoCuandoElPedidoSeEntrega(pedido);
-		}
-	}
-	///////////////////////////////
-	public void registrarParaNotificacionDeCancelacion(Pedido pedido, InteresadosEnCancelacion observador){
-		suscriptosACancelacion.add(observador);
-	}
-	public void notificarQueElPedidoSeCancelo(Pedido pedido) {
-		for(InteresadosEnCancelacion interesado : suscriptosACancelacion) {
-			interesado.hagoAlgoCuandoElPedidoSeCancela(pedido);
-		}
-	}
+	public void setMailSender(MailSender mailSender) {
+        this.mailSender = mailSender;
+    }
 }

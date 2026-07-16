@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.Producto;
+import notificaciones.Interes;
 import notificaciones.PedidoObserver;
 
 class TestBorrador {
@@ -42,44 +43,44 @@ class TestBorrador {
 	}
 	@Test
 	void testPasarDeBorradorACancelado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals( Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().cancelar();
-		assertEquals( TipoDeEstado.CANCELADO,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals( Interes.CANCELACION,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		
 	}
 	@Test
 	void testPasarDeEnPreparacionrAEnviado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals( Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().confirmar();
 		pedidoDeDani.getEstadoActual().preparar();
 		pedidoDeDani.getEstadoActual().enviar();
 
-		assertEquals( TipoDeEstado.ENVIADO,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.ENVIO,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		
 	}
 	@Test
 	void testPasarDeEnviadoAEntregar() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().confirmar();
 		pedidoDeDani.getEstadoActual().preparar();
 		pedidoDeDani.getEstadoActual().enviar();
 		pedidoDeDani.getEstadoActual().entregar();
-		assertEquals( TipoDeEstado.ENTREGADO,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.ENTREGA,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		
 	}
 	@Test
 	void testPasarDeEnviadoACancelado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().confirmar();
 		pedidoDeDani.getEstadoActual().preparar();
 		pedidoDeDani.getEstadoActual().enviar();
 		pedidoDeDani.getEstadoActual().cancelar();
-		assertEquals( TipoDeEstado.CANCELADO,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.CANCELACION,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		
 	}
 	@Test
 	void testFallaAlPasarDeEntregadoACancelado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().confirmar();
 		pedidoDeDani.getEstadoActual().preparar();
 		pedidoDeDani.getEstadoActual().enviar();
@@ -90,7 +91,7 @@ class TestBorrador {
 	}
 	@Test
 	void testFallaAlPasarDeConfirmadoAConfirmado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().confirmar();
 		pedidoDeDani.getEstadoActual().preparar();
 		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
@@ -99,21 +100,21 @@ class TestBorrador {
 	}
 	@Test
 	void testFallaAlPasarDeBorradorAEnPreparacion() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
 		       pedidoDeDani.getEstadoActual().preparar();
 		    });
 	}
 	@Test
 	void testFallaAlPasarDeBorradorAEntrgado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
 		       pedidoDeDani.getEstadoActual().entregar();
 		    });
 	}
 	@Test
 	void testFallaAlQuererAgregarItemEnPedidoCancelado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().cancelar();
 		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
 		       pedidoDeDani.getEstadoActual().agregarItem(cable);
@@ -121,7 +122,7 @@ class TestBorrador {
 	}
 	@Test
 	void testFallaAlQuererQuitarItemEnPedidoCancelado() {
-		assertEquals( TipoDeEstado.BORRADOR,pedidoDeDani.getEstadoActual().getTipo());
+		assertEquals(  Interes.BORRADOR,pedidoDeDani.getEstadoActual().getInteresAsociado());
 		pedidoDeDani.getEstadoActual().cancelar();
 		assertThrows(ErrorAlCambiarEstadoDePedido.class, () -> {
 		       pedidoDeDani.getEstadoActual().quitarItem(cable);

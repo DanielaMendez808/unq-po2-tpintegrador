@@ -1,5 +1,7 @@
 package gestionDePedido;
 
+
+import notificaciones.Interes;
 import notificaciones.PedidoObserver;
 
 public class Confirmado extends EstadoDePedido{
@@ -12,7 +14,10 @@ public class Confirmado extends EstadoDePedido{
 	public void cancelar() {
 		pedido.reponerStock();
 		pedido.setEstadoDePedido(new Cancelado(pedido));
-		pedido.getGestor().notificarQueElPedidoSeCancelo(pedido);
 		
+	}
+	@Override
+	public Interes getInteresAsociado() {
+		return Interes.CONFIRMACION;
 	}
 }

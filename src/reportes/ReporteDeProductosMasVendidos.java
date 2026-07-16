@@ -8,6 +8,7 @@ import java.util.Map;
 
 import catalogoEItems.Item;
 import gestionDePedido.Pedido;
+import notificaciones.Interes;
 
 public class ReporteDeProductosMasVendidos implements Reporte {
 	
@@ -39,7 +40,7 @@ public class ReporteDeProductosMasVendidos implements Reporte {
 	
 	public List<Pedido> filtrarPedidosEnPeriodo(List<Pedido> pedidos) {
 	    return pedidos.stream()
-	    		.filter(p -> p.getEstadoActual().getTipo() == TipoDeEstado.ENTREGADO)
+	    		.filter(p -> p.getEstadoActual().getInteresAsociado() == Interes.ENTREGA)
 	            .filter(p -> !p.getFecha().isBefore(getDesde()) && !p.getFecha().isAfter(getHasta()))
 	                         //no está antes inclusivo        //no está después inclusivo
 	            .toList();

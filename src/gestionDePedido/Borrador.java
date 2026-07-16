@@ -1,7 +1,7 @@
 package gestionDePedido;
 
 import catalogoEItems.Item;
-import notificaciones.PedidoObserver;
+import notificaciones.Interes;
 
 public class Borrador extends EstadoDePedido{
 	public Borrador(Pedido pedido){
@@ -28,14 +28,14 @@ public class Borrador extends EstadoDePedido{
 			                pedido.getUsuario().getEnvioPreferido());
 			pedido.decrementarStock();
 			pedido.setEstadoDePedido(new Confirmado(pedido));
-			pedido.getGestor().notificarQueElPedidoSeConfirmo(pedido);
 	}
 	@Override
 	public void cancelar() {
 		pedido.setEstadoDePedido(new Cancelado(pedido));
-		pedido.getGestor().notificarQueElPedidoSeCancelo(pedido);
 	}
-
-	
+	@Override
+	public Interes getInteresAsociado() {
+		return Interes.BORRADOR;
+	}
 
 }

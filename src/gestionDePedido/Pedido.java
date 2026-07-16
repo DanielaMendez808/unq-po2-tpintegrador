@@ -2,7 +2,6 @@ package gestionDePedido;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import Exceptions.ErrorAlCambiarEstadoDePedido;
 import catalogoEItems.AppEcommerce;
@@ -35,17 +34,19 @@ public class Pedido {
 		this.carrito = new ArrayList <>(); //admite items repetidos;
 		this.fecha = fecha;
 		AppEcommerce.getInstancia().agregarPedidoAHistorial(this);
+		GestorDeCambiosGDA.getInstancia().agregarObservadores(this);
 	}
 
 	/////////////////////ESTADO DE PEDIDO/////////////////////////////////////
-	//public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
-	//	EstadoDePedido anterior = this.estadoActual;
-	//	this.estadoActual= nuevoEstado;
-	//	this.notificar(anterior);
-	//}
 	public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
+		EstadoDePedido anterior = this.estadoActual;
 		this.estadoActual= nuevoEstado;
+		GestorDeCambiosGDA.getInstancia().notificar(this,anterior, nuevoEstado,this.getEstadoActual().getInteresAsociado());
 	}
+	
+	//public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
+	//	this.estadoActual= nuevoEstado;
+	//}
 	public void reponerStock() {
 		carrito.stream().forEach(item->item.incrementarStock());
 		carrito.clear();
@@ -125,11 +126,6 @@ public class Pedido {
 		this.fecha = fecha;
 	}
 	//private para que nadie modifique
-	//private void notificar(EstadoDePedido anterior, EstadoDePedido nuevo) {
-	//	for(PedidoObserver suscriptor : getSuscriptores()) {
-	//		suscriptor.actualizar(this, anterior, nuevo);
-	//	}
-	//}
 	
 	
 	public void setEnvio(Direccion direccion, Sucursal sucursal,  MetodoDeEnvio metodo) {
