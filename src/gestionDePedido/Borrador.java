@@ -6,7 +6,6 @@ import notificaciones.PedidoObserver;
 public class Borrador extends EstadoDePedido{
 	public Borrador(Pedido pedido){
 		super(pedido);
-		setTipo(TipoDeEstado.BORRADOR);
 	}
 	@Override
 	public void agregarItem(Item item ) {
@@ -33,6 +32,10 @@ public class Borrador extends EstadoDePedido{
 	@Override
 	public void cancelar() {
 		pedido.setEstadoDePedido(new Cancelado(pedido));
+	}
+	@Override
+	public String getNombre() {
+		return "Borrador";
 	}
 
 	

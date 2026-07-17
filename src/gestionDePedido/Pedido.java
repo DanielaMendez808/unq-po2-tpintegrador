@@ -43,12 +43,13 @@ public class Pedido {
 	//	this.notificar(anterior);
 	//}
 	public void setEstadoDePedido(EstadoDePedido nuevoEstado) {
+		EstadoDePedido anterior = this.estadoActual;
 		this.estadoActual= nuevoEstado;
-		this.notificar();
+		this.notificar(nuevoEstado, anterior);
 	}
-	private void notificar() {
+	private void notificar(EstadoDePedido nuevo, EstadoDePedido anterior) {
 		for(PedidoObserver suscriptor : getSuscriptores()) {
-			this.getEstadoActual().actualizar(suscriptor,this);
+			this.getEstadoActual().actualizar(suscriptor,this, nuevo, anterior);
 		}
 	}
 	

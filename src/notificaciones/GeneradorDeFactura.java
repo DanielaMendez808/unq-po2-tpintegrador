@@ -2,7 +2,6 @@ package notificaciones;
 
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 import pagos.Comprobante;
 import pagos.Factura;
 
@@ -14,7 +13,7 @@ public class GeneradorDeFactura extends PedidoObserver {
     //    }
     //}
 	
-	public void hagoAlgoCuandoElPedidoSeEntrega(Pedido pedido) {
+	public void hagoAlgoCuandoElPedidoSeEntrega(Pedido pedido, EstadoDePedido anterior, EstadoDePedido nuevo) {
 		this.crearFactura(pedido);
 	}
 	

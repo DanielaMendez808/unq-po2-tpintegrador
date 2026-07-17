@@ -25,7 +25,6 @@ import gestionDePedido.EnvioEstandar;
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
 import gestionDePedido.Sucursal;
-import gestionDePedido.TipoDeEstado;
 import gestionDePedido.Usuario;
 import pagos.CuponDeDescuento;
 import pagos.Factura;
@@ -83,70 +82,25 @@ class NotificacionesTest {
 		pedidoDeDani.getEstadoActual().confirmar();
 		verify(mailSender, times(1)).enviarMail(
             eq("danieladelcarmenmendez@gmail.com"),
-	            anyString(),
-	            anyString(),
+	            contains("Confirmado"),
+	            contains("Borrador"),
 	            isNull());
 	
 	}
 	
 	
-//	@Test
-//    public void testNotificadorEstadoConfirmadoMail() {
-//        EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);
-//        when(estadoNuevo.getTipo()).thenReturn(TipoDeEstado.CONFIRMADO);
-//        when(estadoAnterior.getTipo()).thenReturn(TipoDeEstado.ENPREPARACION);
-//
-//        notificador.actualizar(pedido, estadoAnterior, estadoNuevo);
-//
-//        verify(mailSender, times(1)).enviarMail(
-//            eq("test@gmail.com"),
-//            contains("CONFIRMADO"),
-//            contains("ENPREPARACION"),
-//            isNull());
-//    }
-	
-	
 	/*
 	@Test
-    public void testNotificadorEstadoConfirmadoMail() {
-        EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);
-        when(estadoNuevo.getTipo()).thenReturn(TipoDeEstado.CONFIRMADO);
-        when(estadoAnterior.getTipo()).thenReturn(TipoDeEstado.ENPREPARACION);
-
-        notificador.actualizar(pedido, estadoAnterior, estadoNuevo);
-
-        verify(mailSender, times(1)).enviarMail(
-            eq("test@gmail.com"),
-            contains("CONFIRMADO"),
-            contains("ENPREPARACION"),
-            isNull());
-    }
-	
-	@Test
-    public void testNotificadorEstadoCanceladoSinMail() {
-        EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);
-        when(estadoNuevo.getTipo()).thenReturn(TipoDeEstado.CANCELADO);
-        
-        notificador.actualizar(pedido, estadoAnterior, estadoNuevo);
-
-        verify(mailSender, never()).enviarMail(anyString(), anyString(), anyString(), any());
-	}
-	
-	@Test
     public void testFidelizacionEstadoCanceladoCupon() {
-        EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);
-        when(estadoNuevo.getTipo()).thenReturn(TipoDeEstado.CANCELADO);
-        when(estadoAnterior.getTipo()).thenReturn(TipoDeEstado.CONFIRMADO);
-
-        fidelizacion.actualizar(pedido, estadoAnterior, estadoNuevo);
+		pedidoDeDani.getEstadoActual().cancelar();
 
         verify(mailSender, times(1)).enviarMail(
-            eq("test@gmail.com"),
+            eq("danieladelcarmenmendez@gmail.com"),
             eq("Termina tu pedido con este cupón"),
-            contains("CANCELADO"),
+            contains("Cancelado"),
             any(CuponDeDescuento.class));
     }
-	
+
 	@Test
     public void testGeneradorEstadoEntregadoFactura() {
         EstadoDePedido estadoNuevo = mock(EstadoDePedido.class);

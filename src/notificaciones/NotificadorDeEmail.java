@@ -2,7 +2,6 @@ package notificaciones;
 
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 
 public class NotificadorDeEmail extends PedidoObserver {
 	
@@ -19,25 +18,23 @@ public class NotificadorDeEmail extends PedidoObserver {
 //            this.enviarCorreo(pedido, anterior, nuevo);
 //        }
 		
-//	} //agregarEstadoPorCorreo map evento por estado para actualizar estados
-	
-	public void hagoAlgoCuandoElPedidoSeConfirma(Pedido pedido) {
-		this.enviarCorreo(pedido);
+	public void hagoAlgoCuandoElPedidoSeConfirma(Pedido pedido, EstadoDePedido nuevo, EstadoDePedido anterior) {
+		this.enviarCorreo(pedido, nuevo, anterior);
 	}
 	
-	public void hagoAlgoCuandoElPedidoSeEnvia(Pedido pedido) {
-		this.enviarCorreo(pedido);
+	public void hagoAlgoCuandoElPedidoSeEnvia(Pedido pedido, EstadoDePedido nuevo, EstadoDePedido anterior) {
+		this.enviarCorreo(pedido, nuevo, anterior);
 	}
-	public void hagoAlgoCuandoElPedidoSeEntrega(Pedido pedido) {
-		this.enviarCorreo(pedido);
+	public void hagoAlgoCuandoElPedidoSeEntrega(Pedido pedido, EstadoDePedido nuevo, EstadoDePedido anterior) {
+		this.enviarCorreo(pedido, nuevo, anterior);
 	}
 	
 	
-	//saco lo del estado anterior porque no interesa, y el estado actual lo puedo sacar de informacion del pedido.
-	public void enviarCorreo(Pedido pedido) {
+	public void enviarCorreo(Pedido pedido, EstadoDePedido nuevo, EstadoDePedido anterior) {
 		mailSender.enviarMail(pedido.getUsuario().getEmail(),
-	              "Su pedido " + pedido.getId() + " se encuentra " + pedido.getEstadoActual(), 
-	              "El estado de su pedido paso a: " + pedido.getEstadoActual(),null);
+	              "Su pedido " + pedido.getId() + " se encuentra " + nuevo.getNombre(), 
+	              "El estado de su pedido paso de: " + anterior.getNombre() +
+	              " a " + nuevo.getNombre(),
+	              null);
 	}
-
 }

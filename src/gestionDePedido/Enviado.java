@@ -7,7 +7,6 @@ import notificaciones.PedidoObserver;
 public class Enviado extends EstadoDePedido {
 	public Enviado(Pedido pedido) {
 		super(pedido);
-		setTipo(TipoDeEstado.ENVIADO);
 	}
 	public void entregar() {
 		pedido.setEstadoDePedido(new Entregado(pedido));
@@ -18,9 +17,13 @@ public class Enviado extends EstadoDePedido {
 		pedido.setEstadoDePedido(new Cancelado(pedido));
 	}
 	@Override
-	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {
-		suscriptor.hagoAlgoCuandoElPedidoSeEnvia(pedido);
+	public void actualizar(PedidoObserver suscriptor, Pedido pedido, EstadoDePedido nuevo, EstadoDePedido anterior) {
+		suscriptor.hagoAlgoCuandoElPedidoSeEnvia(pedido, nuevo, anterior);
 		
+	}
+	@Override
+	public String getNombre() {
+		return "Enviado";
 	}
 	
 }

@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import catalogoEItems.Item;
 import gestionDePedido.EstadoDePedido;
 import gestionDePedido.Pedido;
-import gestionDePedido.TipoDeEstado;
 
 class ReporteDeProductosMasVendidosTest {
 
@@ -46,21 +45,21 @@ class ReporteDeProductosMasVendidosTest {
         
         valido = mock(Pedido.class);
         estado = mock(EstadoDePedido.class);
-        when(estado.getTipo()).thenReturn(TipoDeEstado.ENTREGADO);
+        when(estado.getNombre()).thenReturn("Entregado");
         when(valido.getEstadoActual()).thenReturn(estado);
         when(valido.getFecha()).thenReturn(LocalDate.of(2026, 1, 5));
         when(valido.getCarrito()).thenReturn(Arrays.asList(mouse, mouse, teclado));
         
         fueraDePeriodo = mock(Pedido.class);
         estado = mock(EstadoDePedido.class);
-        when(estado.getTipo()).thenReturn(TipoDeEstado.ENTREGADO);
+        when(estado.getNombre()).thenReturn("Entregado");
         when(fueraDePeriodo.getEstadoActual()).thenReturn(estado);
         when(fueraDePeriodo.getFecha()).thenReturn(LocalDate.of(2026, 5, 15));
         when(fueraDePeriodo.getCarrito()).thenReturn(Arrays.asList(teclado, teclado));
         
         estadoInvalido = mock(Pedido.class);
         estado = mock(EstadoDePedido.class);
-        when(estado.getTipo()).thenReturn(TipoDeEstado.ENPREPARACION);
+        when(estado.getNombre()).thenReturn("En Preparacion");
         when(estadoInvalido.getEstadoActual()).thenReturn(estado);
         when(estadoInvalido.getFecha()).thenReturn(LocalDate.of(2026, 1, 10));
         when(estadoInvalido.getCarrito()).thenReturn(Collections.emptyList());
