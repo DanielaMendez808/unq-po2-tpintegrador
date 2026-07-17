@@ -74,7 +74,7 @@ class NotificacionesTest {
 		verify(mailSender, times(1)).enviarMail(
             eq("danieladelcarmenmendez@gmail.com"),           
             eq("Termina tu pedido con este cupón"), 
-            argThat(body -> body.contains("PREPARACION") && body.contains("CANCELACION")),
+            argThat(body -> body.contains("En Preparacion") && body.contains("Cancelado")),
             any(CuponDeDescuento.class)         
         );
 	}

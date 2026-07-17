@@ -13,9 +13,9 @@ public class NotificadorDeEmail implements PedidoObserver {
 		
 		public void enviarCorreo(Pedido pedido, EstadoDePedido anterior, EstadoDePedido nuevo) {
 			mailSender.enviarMail(pedido.getUsuario().getEmail(),
-		              "Su pedido " + pedido.getId() + " se encuentra " + nuevo.getClass().getSimpleName(), 
-		              "El estado de su pedido paso de: " + anterior.getClass().getSimpleName() +
-		              " a " + nuevo.getClass().getSimpleName(),
+		              "Su pedido " + pedido.getId() + " se encuentra " + nuevo.getNombre(), 
+		              "El estado de su pedido paso de: " + anterior.getNombre() +
+		              " a " + nuevo.getNombre(),
 		              null);
 		}
 

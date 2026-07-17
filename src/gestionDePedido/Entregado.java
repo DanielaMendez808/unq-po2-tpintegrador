@@ -9,4 +9,8 @@ public class Entregado extends EstadoDePedido{
 	public Interes getInteresAsociado() {
 		return Interes.ENTREGA;
 	}
+	@Override
+	public String getNombre() {
+		return "Entregado";
+	}
 }

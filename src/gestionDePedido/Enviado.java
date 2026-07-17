@@ -19,5 +19,9 @@ public class Enviado extends EstadoDePedido {
 	public Interes getInteresAsociado() {
 		return Interes.ENVIO;
 	}
+	@Override
+	public String getNombre() {
+		return "Enviado";
+	}
 	
 }

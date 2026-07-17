@@ -18,4 +18,8 @@ public class EnPreparacion extends EstadoDePedido {
 	public Interes getInteresAsociado() {
 		return Interes.PREPARACION;
 	}
+	@Override
+	public String getNombre() {
+		return "En Preparacion";
+	}
 }

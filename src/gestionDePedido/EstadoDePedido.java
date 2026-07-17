@@ -14,6 +14,7 @@ public abstract class EstadoDePedido {
 		this.pedido=pedido;
 	}
 	public abstract Interes getInteresAsociado();
+	public abstract String getNombre();
 	
 	public void actualizar(PedidoObserver suscriptor, Pedido pedido) {}
 	

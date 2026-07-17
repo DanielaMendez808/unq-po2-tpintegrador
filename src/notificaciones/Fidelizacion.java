@@ -25,9 +25,9 @@ public class Fidelizacion  implements PedidoObserver {
 	    	Comprobante cupon = new CuponDeDescuento(pedido.getId(), 5);
 			mailSender.enviarMail(pedido.getUsuario().getEmail(),
 		              "Termina tu pedido con este cupón", 
-		              "Notamos que tu pedido paso de " + anterior.getInteresAsociado() +
-		              " a " + nuevo.getInteresAsociado() + ". Por eso te entregamos este cupón. ¡Disfrútalo!",
+		              "Notamos que tu pedido paso de " + anterior.getNombre() +
+		              " a " + nuevo.getNombre() + ". Por eso te entregamos este cupón. ¡Disfrutálo!",
 		              cupon);
-		}
+	}
 
 }

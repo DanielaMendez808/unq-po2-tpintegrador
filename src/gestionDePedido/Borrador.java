@@ -37,5 +37,9 @@ public class Borrador extends EstadoDePedido{
 	public Interes getInteresAsociado() {
 		return Interes.BORRADOR;
 	}
+	@Override
+	public String getNombre() {
+		return "Borrador";
+	}
 
 }

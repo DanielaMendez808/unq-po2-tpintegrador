@@ -20,4 +20,8 @@ public class Confirmado extends EstadoDePedido{
 	public Interes getInteresAsociado() {
 		return Interes.CONFIRMACION;
 	}
+	@Override
+	public String getNombre() {
+		return "Confirmado";
+	}
 }

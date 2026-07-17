@@ -10,5 +10,9 @@ public class Cancelado extends EstadoDePedido {
 	public Interes getInteresAsociado() {
 		return Interes.CANCELACION;
 	}
+	@Override
+	public String getNombre() {
+		return "Cancelado";
+	}
 
 }
